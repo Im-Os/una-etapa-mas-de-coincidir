@@ -94,7 +94,7 @@
   #hola{padding-top:10vh}
   .hola-bear{width:min(54vw,210px);margin-bottom:6px}
   .bubble{
-    position:relative;margin:4px auto 38px;max-width:300px;min-height:5.4em;
+    position:relative;margin:4px auto 38px;width:100%;max-width:300px;min-height:5.4em;
     padding:18px 22px;border-radius:22px;background:rgba(255,255,255,.7);
     border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     font-family:var(--serif);font-weight:300;font-size:1.12rem;line-height:1.5;text-align:left;
@@ -243,11 +243,11 @@
     animation:spin 14s linear infinite;
   }
   .vinyl::after{
-    content:"agua";position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;
+    content:"agua";position:absolute;inset:32%;border-radius:50%;display:flex;justify-content:center;align-items:flex-start;padding-top:14%;
     background:radial-gradient(circle at 35% 30%,#F8D894,var(--sun) 60%,var(--sun-deep));
     font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--ink);
   }
-  .vinyl::before{content:"";position:absolute;inset:47%;border-radius:50%;background:var(--bg);z-index:2}
+  .vinyl::before{content:"";position:absolute;inset:48%;border-radius:50%;background:var(--bg);z-index:2}
   @keyframes spin{to{transform:rotate(360deg)}}
   .btn{
     margin-top:26px;font:500 .85rem var(--sans);letter-spacing:.12em;text-transform:uppercase;
