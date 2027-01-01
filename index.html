@@ -394,7 +394,7 @@
   /* Visor de fotos */
   .viewer{position:fixed;inset:0;z-index:75;background:rgba(6,6,14,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 16px 30px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
   .viewer.open{opacity:1;visibility:visible}
-  .viewer img{max-width:100%;max-height:78svh;object-fit:contain;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+  .viewer img{max-width:calc(100% - 8px);max-height:78svh;object-fit:contain;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
   .viewer p{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-top:16px;text-align:center}
   .viewer .pill{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px}
 
@@ -417,7 +417,7 @@
   .viewer .vnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,164,92,.45);color:var(--gold-soft);background:rgba(17,19,42,.7);font-size:1.1rem}
   .viewer .vnav[hidden]{display:none}
   .viewer #vPrev{left:10px}.viewer #vNext{right:10px}
-  .viewer .vcap{font-family:var(--hand);font-size:1.45rem;color:var(--ivory);margin-top:6px;text-align:center;max-width:34ch;line-height:1.1}
+  .viewer .vcap{font-family:var(--hand);font-size:1.45rem;text-transform:none;letter-spacing:0;color:var(--ivory);margin-top:6px;text-align:center;max-width:34ch;line-height:1.1}
   .still.c,.still.c.cut.on{grid-column:1 / -1;justify-self:center;width:88%;max-width:460px;margin-top:74px;transform:rotate(-1deg);z-index:3}
   .still.cut:not(.on).c{transform:rotate(-1deg) translateY(24px)}
   .still.c img{aspect-ratio:4/5;object-position:50% 50%}
