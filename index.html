@@ -187,10 +187,11 @@
     background:var(--paper);border:1px solid var(--line);
     box-shadow:0 18px 50px -28px rgba(58,50,44,.35);
     background-image:repeating-linear-gradient(transparent 0 33px, rgba(233,223,210,.55) 33px 34px);
-    background-position:0 20px;
+    background-position:0 25px;
   }
   .letter p{font-family:var(--serif);font-weight:300;font-size:1.06rem;line-height:34px;margin-bottom:0}
-  .letter p + p{margin-top:12px}
+  .letter p + p{text-indent:1.2em}
+  .letter .from{text-indent:0}
   .letter .l{opacity:0;transform:translateY(8px);transition:opacity .9s ease, transform .9s ease}
   .envelope.open .letter .l{opacity:1;transform:none}
   .letter .to{font-style:italic;color:var(--sun-deep)}
@@ -226,6 +227,7 @@
     transition:opacity .45s ease, transform .45s ease;
   }
   .msg p.out{opacity:0;transform:translateY(6px)}
+  .msg p.first{font-family:var(--sans);font-size:.95rem;line-height:1.7;color:var(--soft)}
   .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px;max-width:240px}
   .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .4s, transform .4s}
   .dots i.on{background:var(--sun);transform:scale(1.15)}
@@ -381,7 +383,7 @@
       <div class="ring-glow"></div>
       <button id="happyBtn" aria-label="Tocar al osito de la felicidad"><div data-osito="heart"></div></button>
     </div>
-    <div class="msg" aria-live="polite"><p id="happyMsg" class="small" style="margin:0">cada vez que lo toques, te dirá algo nuevo.</p></div>
+    <div class="msg" aria-live="polite"><p id="happyMsg" class="first">cada vez que lo toques, te dirá algo nuevo.</p></div>
     <div class="dots reveal d3" id="dots" aria-hidden="true"></div>
   </section>
 
@@ -571,7 +573,6 @@
     msg.classList.add('out');
     setTimeout(() => {
       msg.className = '';
-      msg.style.margin = '0';
       msg.textContent = (total === frases.length - 1 && seen.size === frases.length)
         ? frases[i] + ' ♡'
         : frases[i];
