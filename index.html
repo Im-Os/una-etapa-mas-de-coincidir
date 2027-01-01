@@ -398,6 +398,29 @@
   .viewer p{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-top:16px;text-align:center}
   .viewer .pill{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px}
 
+
+  /* rollo con fotos reales */
+  #rollo .tip{color:var(--mist);text-align:center;margin:18px 22px 0}
+  .years{display:flex;justify-content:center;gap:8px;margin:0 22px 18px}
+  .years button{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;padding:9px 14px;border-radius:999px;border:1px solid rgba(201,164,92,.35);color:var(--mist);transition:background .3s,color .3s,border-color .3s}
+  .years button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+  .shot.ph{background:radial-gradient(120% 90% at 50% 30%,#241726,#140d18 70%);padding:0;justify-content:flex-start}
+  .shot.ph .print{position:absolute;inset:34px 14px 86px;display:block;cursor:zoom-in;border-radius:2px}
+  .shot.ph .print picture{display:block;width:100%;height:100%}
+  .shot.ph .print img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px rgba(227,201,143,.55)) drop-shadow(0 14px 22px rgba(0,0,0,.65))}
+  .shot.ph .print:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .shot.ph .meta{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+  .shot.ph .stamp-d{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;color:#ff9a4d;text-shadow:0 0 8px rgba(255,120,40,.45);text-transform:uppercase}
+  .shot.ph .meta p{font-family:var(--hand);font-size:1.32rem;line-height:1.05;color:var(--ivory);margin-top:4px;font-style:normal}
+  .shot.ph .meta a{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;color:var(--gold-soft);text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(227,201,143,.4)}
+  .shot.ph.bare .print{bottom:52px}
+  .viewer .vnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,164,92,.45);color:var(--gold-soft);background:rgba(17,19,42,.7);font-size:1.1rem}
+  .viewer .vnav[hidden]{display:none}
+  .viewer #vPrev{left:10px}.viewer #vNext{right:10px}
+  .viewer .vcap{font-family:var(--hand);font-size:1.45rem;color:var(--ivory);margin-top:6px;text-align:center;max-width:34ch;line-height:1.1}
+  .still.c,.still.c.cut.on{grid-column:1 / -1;justify-self:center;width:88%;max-width:460px;margin-top:74px;transform:rotate(-1deg);z-index:3}
+  .still.cut:not(.on).c{transform:rotate(-1deg) translateY(24px)}
+  .still.c img{aspect-ratio:4/5;object-position:50% 50%}
   @media (min-width:760px){
     .chapter{padding:18vh 40px 16vh}
     .strip{padding:0 calc(50vw - 190px)}
@@ -452,22 +475,18 @@
   <!-- 01 · Rollo -->
   <section id="rollo" class="chapter" data-n="01" data-t="casi tres años">
     <div class="wrap">
-      <p class="label cut">rollo 01</p>
+      <p class="label cut">rollo 01 · 2024 — 2026</p>
       <h2 class="cut s1">Casi tres años,<br><em>revelados</em> de a poco.</h2>
     </div>
     <div class="strip-wrap cut s2">
-      <div class="strip" id="strip" tabindex="0" aria-label="Rollo de nuestra historia. Desliza para avanzar">
-        <div class="frame"><div class="shot"><div class="edge"><span>01A</span><span>▸</span></div><span class="big">casi tres años</span><p>desde que nos conocimos.</p></div></div>
-        <div class="frame"><div class="shot warm"><div class="edge"><span>02A</span><span>▸</span></div><span class="big">cerca</span><p>etapas en las que coincidíamos seguido.</p></div></div>
-        <div class="frame"><div class="shot far"><div class="edge"><span>03A</span><span>▸</span></div><span class="big">lejos</span><p>otras en las que la distancia y las circunstancias nos dejaban poco para compartir.</p></div></div>
-        <div class="frame"><div class="shot warm"><div class="edge"><span>04A</span><span>▸ 2026</span></div><span class="big">2026</span><p>el año en que todo se volvió mucho más cercano.</p></div></div>
-        <div class="frame"><div class="shot gold"><div class="edge"><span>05A</span><span>▸ el último mes</span></div><span class="big">casi diario</span><p>todos los días que se pudo, juntos.</p></div></div>
-      </div>
+      <div class="years" id="years" role="group" aria-label="Saltar a un año"></div>
+      <div class="strip" id="strip" tabindex="0" aria-label="Rollo de nuestra historia, de 2024 a 2026. Desliza para avanzar"></div>
       <div class="strip-nav">
         <button id="prevF" aria-label="Cuadro anterior">←</button>
-        <span class="strip-count" id="fCount">01 / 05</span>
+        <span class="strip-count" id="fCount">01</span>
         <button id="nextF" aria-label="Cuadro siguiente">→</button>
       </div>
+      <p class="tip cut">desliza la cinta · toca una foto para verla en grande</p>
     </div>
   </section>
 
@@ -544,6 +563,12 @@
           <figure>
             <picture><source type="image/webp" srcset="fotos/estreno-sala-480.webp 480w, fotos/estreno-sala-960.webp 960w" sizes="(min-width:760px) 280px, 48vw"><img src="fotos/estreno-sala-960.jpg" width="480" height="853" loading="lazy" decoding="async" alt="Selfie de Nicole y Os sonriendo en la sala del cine, antes de la función"></picture>
             <figcaption>16.12.26 · 00:15<br>ya en la sala</figcaption>
+          </figure>
+        </button>
+        <button class="still c cut s2" data-full="fotos/2026-12-16-sala-1080.webp" data-cap="16.12.26 · la sala llena y nosotros, tomándonos la selfie">
+          <figure>
+            <picture><source type="image/webp" srcset="fotos/2026-12-16-sala-480.webp 480w, fotos/2026-12-16-sala-1080.webp 1080w" sizes="(min-width:760px) 560px, 92vw"><img src="fotos/2026-12-16-sala-1080.jpg" width="480" height="600" loading="lazy" decoding="async" alt="Os y Nicole sonriendo muy juntos en la sala llena del cine"></picture>
+            <figcaption>16.12.26 · la sala llena y nosotros,<br>tomándonos la selfie</figcaption>
           </figure>
         </button>
       </div>
@@ -710,8 +735,11 @@
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Foto">
   <button class="pill" id="viewerClose">cerrar</button>
+  <button class="vnav" id="vPrev" aria-label="Foto anterior" hidden>←</button>
   <img id="viewerImg" alt="">
   <p id="viewerCap"></p>
+  <p class="vcap" id="viewerTxt"></p>
+  <button class="vnav" id="vNext" aria-label="Foto siguiente" hidden>→</button>
 </div>
 
 <button class="mini" id="mini" aria-label="Volver a la canción"><i id="miniDisc"></i><span>sonando · lado b</span></button>
@@ -776,36 +804,64 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   chapters.forEach(s => cio.observe(s));
 
-  // ── 01 · Rollo ──
-  const strip = $('#strip'), frames = $$('#strip .frame'), fCount = $('#fCount');
+  // ── 01 · Rollo: la cinta completa con fotos reales ──
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pic = (base, sizes, alt) => `<picture><source type="image/webp" srcset="${base}-480.webp 480w, ${base}-1080.webp 1080w" sizes="${sizes}"><img src="${base}-1080.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
+  const strip = $('#strip'), fCount = $('#fCount'), years = $('#years');
+  const items = CFG.rollo || [];
+  let nF = 0;
+  items.forEach(it => {
+    const f = document.createElement('div'); f.className = 'frame'; f.dataset.year = it.anio || '';
+    const code = String(++nF).padStart(2, '0') + 'A';
+    if (it.tipo === 'foto') {
+      const cap = [it.fecha, it.texto].filter(Boolean).join(' · ');
+      f.innerHTML = `<div class="shot ph${it.texto ? '' : ' bare'}"><div class="edge"><span>${code}</span><span>▸ ${esc(it.anio)}</span></div>
+        <button class="print" data-group="rollo" data-full="${it.foto}-1080.webp" data-date="${esc(it.fecha)}" data-txt="${esc(it.texto)}" aria-label="Ver foto: ${esc(cap)}">${pic(it.foto, '(min-width:760px) 360px, 74vw', it.alt || cap)}</button>
+        <div class="meta"><span class="stamp-d">${esc(it.fecha)}</span>${it.texto ? `<p>${esc(it.texto)}</p>` : ''}${it.enlace ? `<a href="${it.enlace}">ver esa noche ↓</a>` : ''}</div></div>`;
+    } else {
+      f.innerHTML = `<div class="shot ${esc(it.tono)}"><div class="edge"><span>${code}</span><span>▸ ${esc(it.anio)}</span></div><span class="big">${esc(it.titulo)}</span><p>${esc(it.texto)}</p></div>`;
+    }
+    strip.appendChild(f);
+  });
+  const frames = $$('#strip .frame');
+  const yrs = [...new Set(frames.map(f => f.dataset.year).filter(Boolean))];
   const cur = () => {
     const c = strip.scrollLeft + strip.clientWidth / 2;
     let best = 0, d = 1e9;
     frames.forEach((f, i) => { const m = f.offsetLeft + f.offsetWidth / 2; if (Math.abs(m - c) < d) { d = Math.abs(m - c); best = i; } });
     return best;
   };
-  const go = i => { i = Math.max(0, Math.min(frames.length - 1, i)); const f = frames[i]; strip.scrollTo({ left: f.offsetLeft - (strip.clientWidth - f.offsetWidth) / 2, behavior: smooth }); };
+  const go = i => { i = Math.max(0, Math.min(frames.length - 1, i)); const f = frames[i]; if (f) strip.scrollTo({ left: f.offsetLeft - (strip.clientWidth - f.offsetWidth) / 2, behavior: smooth }); };
+  const yBtns = yrs.map(y => {
+    const b = document.createElement('button'); b.textContent = y; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => go(frames.findIndex(f => f.dataset.year === y)));
+    years.appendChild(b); return b;
+  });
+  const paint = () => {
+    const i = cur(), y = frames[i] ? frames[i].dataset.year : '';
+    fCount.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(frames.length).padStart(2, '0');
+    yBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(yrs[k] === y)));
+  };
   let sr = false;
-  strip.addEventListener('scroll', () => { if (sr) return; sr = true; requestAnimationFrame(() => { sr = false; fCount.textContent = String(cur() + 1).padStart(2, '0') + ' / ' + String(frames.length).padStart(2, '0'); }); }, { passive: true });
+  strip.addEventListener('scroll', () => { if (sr) return; sr = true; requestAnimationFrame(() => { sr = false; paint(); }); }, { passive: true });
+  paint();
   $('#prevF').addEventListener('click', () => go(cur() - 1));
   $('#nextF').addEventListener('click', () => go(cur() + 1));
-  strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
-
-  // Fotos opcionales en la cinta
-  (CFG.rollo || []).forEach((src, i) => {
-    src = (src || '').trim(); const shot = frames[i] && frames[i].querySelector('.shot');
-    if (!src || !shot) return;
-    const im = new Image(); im.className = 'bg'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = src;
-    const sh = document.createElement('span'); sh.className = 'shade';
-    shot.prepend(sh); shot.prepend(im);
-  });
+  strip.addEventListener('keydown', e => { if (e.target !== strip) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
 
   // ── 02 · Polaroids ──
   const fotos = CFG.cotidiano || [];
   $$('#board .pola').forEach((p, i) => {
     const cap = p.querySelector('.cap').textContent;
-    const src = (fotos[i] || '').trim();
-    if (src) { const im = new Image(); im.alt = cap; im.loading = 'lazy'; im.decoding = 'async'; im.src = src; p.querySelector('.img').appendChild(im); p.classList.add('has'); }
+    const fo = typeof fotos[i] === 'string' ? { foto: fotos[i] } : (fotos[i] || {});
+    const src = (fo.foto || '').trim();
+    if (src) {
+      const box = p.querySelector('.img');
+      if (/\.(jpe?g|png|webp)$/i.test(src)) { const im = new Image(); im.alt = cap; im.loading = 'lazy'; im.decoding = 'async'; im.src = src; box.appendChild(im); }
+      else box.innerHTML = pic(src, '(min-width:760px) 260px, 45vw', cap);
+      const im = box.querySelector('img'); if (im && fo.pos) im.style.objectPosition = fo.pos;
+      p.classList.add('has');
+    }
     p.setAttribute('aria-label', cap + '. Toca para revelarla');
     p.addEventListener('click', () => { p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake', 'dev'); });
   });
@@ -822,20 +878,48 @@
   if (mf.length) filmRow.hidden = false;
 
   // ── Visor de fotos ──
-  const viewer = $('#viewer'), vImg = $('#viewerImg'), vCap = $('#viewerCap');
-  let lastFocus = null;
+  const viewer = $('#viewer'), vImg = $('#viewerImg'), vCap = $('#viewerCap'), vTxt = $('#viewerTxt'), vPrev = $('#vPrev'), vNext = $('#vNext');
+  let lastFocus = null, group = [], gi = 0;
+  const show = b => {
+    const im = b.querySelector('img');
+    vImg.src = b.dataset.full; vImg.alt = im ? im.alt : '';
+    if (b.dataset.group) { vCap.textContent = b.dataset.date || ''; vTxt.textContent = b.dataset.txt || ''; }
+    else { vCap.textContent = b.dataset.cap || ''; vTxt.textContent = ''; }
+    const many = group.length > 1;
+    vPrev.hidden = vNext.hidden = !many;
+    if (many) {
+      vPrev.disabled = gi === 0; vNext.disabled = gi === group.length - 1;
+      vPrev.style.opacity = gi === 0 ? .3 : 1; vNext.style.opacity = gi === group.length - 1 ? .3 : 1;
+    }
+  };
+  const step = d => {
+    if (group.length < 2) return;
+    const n = gi + d; if (n < 0 || n >= group.length) return;
+    gi = n; show(group[gi]); lastFocus = group[gi];
+    const fr = group[gi].closest('.frame'); if (fr) go(frames.indexOf(fr));
+  };
   const closeViewer = () => { viewer.classList.remove('open'); document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
   $$('[data-full]').forEach(b => b.addEventListener('click', () => {
     lastFocus = b;
-    const im = b.querySelector('img');
-    vImg.src = b.dataset.full; vImg.alt = im ? im.alt : '';
-    vCap.textContent = b.dataset.cap || '';
+    group = b.dataset.group ? $$(`[data-group="${b.dataset.group}"]`) : [b];
+    gi = Math.max(0, group.indexOf(b));
+    show(b);
     viewer.classList.add('open'); document.body.classList.add('locked');
     $('#viewerClose').focus();
   }));
+  vPrev.addEventListener('click', e => { e.stopPropagation(); step(-1); });
+  vNext.addEventListener('click', e => { e.stopPropagation(); step(1); });
+  let tx = null;
+  viewer.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); }, { passive: true });
   $('#viewerClose').addEventListener('click', closeViewer);
   viewer.addEventListener('click', e => { if (e.target === viewer || e.target === vImg) closeViewer(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && viewer.classList.contains('open')) closeViewer(); });
+  addEventListener('keydown', e => {
+    if (!viewer.classList.contains('open')) return;
+    if (e.key === 'Escape') closeViewer();
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
 
   // ── 04 · Lado B: CD + Spotify (reproducción real, sin simular) ──
   const TRACK = CFG.spotifyTrack || '5TD9DWILo3k2FG7GmxyXML';
