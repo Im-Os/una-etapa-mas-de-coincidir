@@ -1,4 +1,4 @@
-# Una etapa más de coincidir
+# Un año más de coincidir
 
 Un pequeño archivo de recuerdos · para Nicolita · 2027.
 
@@ -8,9 +8,9 @@ Página estática (HTML, CSS y JS sin compilación), publicada con GitHub Pages 
 
 Todo se configura en `config.js`:
 
+- `rollo`: 5 fotos para la cinta de estos años (casi tres años, cerca, lejos, 2026, el último mes).
 - `cotidiano`: 4 fotos para las polaroids (las comidas, las salidas, las pláticas de horas, los proyectos).
-- `marvel`: fotos para el rollo de la noche de estreno (el rollo no aparece mientras esté vacío).
-- `fechaMarvel`: la fecha del estreno para los boletos (no aparece si está vacía).
+- `marvel`: fotos extra de la noche de estreno (las dos principales ya están en la página).
 
 Sube las fotos a la carpeta `fotos/` y escribe su ruta, por ejemplo `"fotos/comida.jpg"`.
 

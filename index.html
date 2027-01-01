@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Una etapa más de coincidir</title>
+<title>Un año más de coincidir</title>
 <meta name="description" content="Para Nicolita · 2027">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#11132A">
-<meta property="og:title" content="Una etapa más de coincidir">
+<meta property="og:title" content="Un año más de coincidir">
 <meta property="og:description" content="Un pequeño archivo de recuerdos · para Nicolita · 2027">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2311132A'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23C9A45C' stroke-width='5'/><circle cx='50' cy='50' r='7' fill='%237A2436'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,6 +134,10 @@
   .shot.gold{background:radial-gradient(120% 90% at 50% 10%,#8a5a2e,#4a2420 55%,#1f0e12)}
   .shot.far{background:radial-gradient(120% 90% at 50% 30%,#22233a,#15152a 60%,#0c0c18)}
   .shot.far p{color:var(--mist);font-style:italic}
+  .shot .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(.9) contrast(1.05)}
+  .shot .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,12,.35),transparent 30%,rgba(10,6,12,.2) 50%,rgba(10,6,12,.88))}
+  .shot .edge,.shot .big,.shot p{position:relative;z-index:1}
+  .shot .edge{position:absolute}
   .strip-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:22px}
   .strip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.45);color:var(--gold-soft);font-size:1.1rem}
   .strip-count{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;color:var(--mist);min-width:64px;text-align:center}
@@ -357,11 +361,45 @@
   .fin .last{font-family:var(--hand);font-size:2.1rem;line-height:1.25}
   .again{display:inline-block;margin-top:40px;font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mist);padding:12px;text-decoration:none}
 
+
+  /* Itinerario y fotos de la noche */
+  .itin{margin:46px auto 0;max-width:420px;border-top:1px solid rgba(201,164,92,.3);border-bottom:1px solid rgba(201,164,92,.3);padding:6px 0}
+  .itin li{list-style:none;display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:baseline;padding:14px 4px;text-align:left}
+  .itin li + li{border-top:1px dashed rgba(201,164,92,.22)}
+  .itin time{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .itin span{font-size:1.25rem;line-height:1.3}
+  .itin span em{color:var(--gold-soft)}
+  .night-pics{display:grid;grid-template-columns:1fr 1fr;gap:0 4px;margin:48px -6px 0;align-items:start}
+  .still{background:#0d0a0a;padding:16px 7px 10px;position:relative;box-shadow:0 30px 50px -26px rgba(0,0,0,.9);cursor:zoom-in;display:block;width:100%;text-align:left}
+  .still::before,.still::after{content:"";position:absolute;left:4px;right:4px;height:6px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(233,220,196,.75) 6px 13px)}
+  .still::before{top:5px}.still::after{bottom:auto;top:calc(100% - 38px)}
+  .still img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:1px;filter:saturate(.92) contrast(1.03)}
+  .still figcaption{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);padding:16px 2px 2px;line-height:1.5}
+  .still.a{transform:rotate(-2.5deg);z-index:1}
+  .still.b{transform:rotate(2deg) translateY(44px);margin-left:-14px;z-index:2}
+  .still.cut:not(.on).a{transform:rotate(-2.5deg) translateY(22px)}
+  .still.cut:not(.on).b{transform:rotate(2deg) translateY(66px)}
+  .pics-tip{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);text-align:center;margin-top:70px}
+  /* Foto de elenco */
+  .cast{margin:64px auto 0;max-width:340px;position:relative}
+  .cast .label{display:block;margin-bottom:16px}
+  .cast button{display:block;width:100%;padding:12px;background:linear-gradient(145deg,#d8bd7e,#8a6a2e 50%,#e3c98f);border-radius:3px;cursor:zoom-in;box-shadow:0 30px 60px -30px rgba(201,164,92,.5)}
+  .cast img{width:100%;aspect-ratio:9/16;object-fit:cover;border:1px solid rgba(0,0,0,.4)}
+  .cast figcaption{margin-top:18px;font-size:1.4rem;font-style:italic;line-height:1.35}
+  .cast figcaption small{display:block;font-family:var(--mono);font-style:normal;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mist);margin-top:8px}
+  /* Visor de fotos */
+  .viewer{position:fixed;inset:0;z-index:75;background:rgba(6,6,14,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 16px 30px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  .viewer.open{opacity:1;visibility:visible}
+  .viewer img{max-width:100%;max-height:78svh;object-fit:contain;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+  .viewer p{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-top:16px;text-align:center}
+  .viewer .pill{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px}
+
   @media (min-width:760px){
     .chapter{padding:18vh 40px 16vh}
     .strip{padding:0 calc(50vw - 190px)}
     .tickets{flex-direction:row;justify-content:center;align-items:flex-start}
     .ticket + .ticket{margin:34px 0 0 -46px}
+    .night-pics{margin:56px 40px 0}
   }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -400,7 +438,7 @@
   <section id="apertura" data-n="00" data-t="apertura">
     <div class="title-card">
       <p class="label cut">un pequeño archivo de recuerdos</p>
-      <h1 class="cut s1">Una etapa más <em>de coincidir</em></h1>
+      <h1 class="cut s1">Un año más <em>de coincidir</em></h1>
       <div class="rule cut s2"></div>
       <p class="sub cut s2">para nicolita · 2027</p>
       <p class="cut s3" style="margin-top:34px"><a class="open-btn" href="#rollo">abrir el archivo</a></p>
@@ -462,7 +500,7 @@
           <span class="t-in">
             <span class="t-face t-front">
               <span class="t-main"><small>admite uno · estreno</small><strong>Avengers: Doomsday</strong>
-                <span class="row"><span><b>nombre</b>nicolita</span><span class="date-slot"></span></span></span>
+                <span class="row"><span><b>nombre</b>nicolita</span><span><b>fecha</b>16 dic 2026</span><span><b>función</b>00:15</span></span></span>
               <span class="t-stub"><span>boleto</span><span class="n">01</span></span>
             </span>
             <span class="t-face t-back">
@@ -475,7 +513,7 @@
           <span class="t-in">
             <span class="t-face t-front">
               <span class="t-main"><small>admite uno · estreno</small><strong>Avengers: Doomsday</strong>
-                <span class="row"><span><b>nombre</b>os</span><span class="date-slot"></span></span></span>
+                <span class="row"><span><b>nombre</b>os</span><span><b>fecha</b>16 dic 2026</span><span><b>función</b>00:15</span></span></span>
               <span class="t-stub"><span>boleto</span><span class="n">02</span></span>
             </span>
             <span class="t-face t-back">
@@ -486,7 +524,27 @@
         </button>
       </div>
       <p class="hint-t cut">toca los boletos para voltearlos</p>
-      <div class="film-row" id="filmRow" aria-label="Fotos de la noche de estreno" hidden></div>
+      <ol class="itin cut">
+        <li><time datetime="2026-12-15">15 dic</time><span>todo el día juntos, <em>esperando la noche</em>.</span></li>
+        <li><time datetime="2026-12-16T00:15">16 dic · 00:15</time><span>se apagan las luces y empieza la función.</span></li>
+        <li><time>después</time><span>un recuerdo que ya se quedó <em>entre mis favoritos</em>.</span></li>
+      </ol>
+      <div class="night-pics">
+        <button class="still a cut" data-full="fotos/estreno-lobby-960.webp" data-cap="en el lobby, esa noche">
+          <figure>
+            <picture><source type="image/webp" srcset="fotos/estreno-lobby-480.webp 480w, fotos/estreno-lobby-960.webp 960w" sizes="(min-width:760px) 280px, 48vw"><img src="fotos/estreno-lobby-960.jpg" width="480" height="853" loading="lazy" decoding="async" alt="Nicole y Os en el lobby del cine junto a un cosplay de Doctor Doom"></picture>
+            <figcaption>15.12.26 · en el lobby,<br>esa noche</figcaption>
+          </figure>
+        </button>
+        <button class="still b cut s1" data-full="fotos/estreno-sala-960.webp" data-cap="16.12.26 · ya en la sala">
+          <figure>
+            <picture><source type="image/webp" srcset="fotos/estreno-sala-480.webp 480w, fotos/estreno-sala-960.webp 960w" sizes="(min-width:760px) 280px, 48vw"><img src="fotos/estreno-sala-960.jpg" width="480" height="853" loading="lazy" decoding="async" alt="Selfie de Nicole y Os sonriendo en la sala del cine, antes de la función"></picture>
+            <figcaption>16.12.26 · 00:15<br>ya en la sala</figcaption>
+          </figure>
+        </button>
+      </div>
+      <p class="pics-tip">toca una foto para verla completa</p>
+      <div class="film-row" id="filmRow" aria-label="Más fotos de la noche de estreno" hidden></div>
       <div class="memo">
         <p class="cut">De todas las noches que tuvo este año, hubo una que definitivamente se ganó un lugar especial entre mis favoritas.</p>
         <p class="cut s1">Mi primer estreno, una invitación tuya, Marvel y una noche que terminó siendo 10/10.</p>
@@ -519,7 +577,7 @@
           </svg>
         </div>
         <button class="cd-btn" id="cdBtn" aria-label="Tocar el CD para escuchar The End Of The World de Sienna Spiro">
-          <span class="cd" id="cd" style="display:block"><span class="cd-print"><span>una etapa más</span><i>lado b</i></span></span>
+          <span class="cd" id="cd" style="display:block"><span class="cd-print"><span>un año más</span><i>lado b</i></span></span>
         </button>
       </div>
       <p class="cta-cd cut s3" id="cdCta">toca el cd</p>
@@ -621,12 +679,20 @@
       <div class="credits">
         <div class="cut"><small>protagonizada por</small><span>nicolita</span></div>
         <div class="cut"><small>con la participación de</small><span>os</span></div>
+        <div class="cut"><small>y la participación especial de</small><span>nuestra familia animada</span></div>
         <div class="cut"><small>una historia de</small><span>casi tres años</span></div>
         <div class="cut"><small>filmada durante</small><span>2026</span></div>
         <div class="cut"><small>locaciones</small><span>comidas, salidas y pláticas largas</span></div>
         <div class="cut"><small>banda sonora</small><span>The End Of The World · Sienna Spiro</span></div>
         <div class="cut"><small>calificación</small><span>10/10</span></div>
       </div>
+      <figure class="cast cut">
+        <span class="label">foto de elenco</span>
+        <button data-full="fotos/familia-animada-960.webp" data-cap="nuestra familia animada · hecha juntos" aria-label="Ver completa la foto de nuestra familia animada">
+          <picture><source type="image/webp" srcset="fotos/familia-animada-480.webp 480w, fotos/familia-animada-960.webp 960w" sizes="(min-width:760px) 316px, 80vw"><img src="fotos/familia-animada-960.jpg" width="480" height="853" loading="lazy" decoding="async" alt="Figuras animadas de Nicole y Os junto a las mascotas de sus marcas, frente a un árbol de Navidad"></picture>
+        </button>
+        <figcaption>nuestra familia animada,<br>hecha juntos.<small>el elenco completo de este año</small></figcaption>
+      </figure>
       <div class="fin">
         <p class="cont cut">continuará en</p>
         <p class="year cut s1">2027</p>
@@ -637,6 +703,12 @@
   </section>
 
 </main>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Foto">
+  <button class="pill" id="viewerClose">cerrar</button>
+  <img id="viewerImg" alt="">
+  <p id="viewerCap"></p>
+</div>
 
 <button class="mini" id="mini" aria-label="Volver a la canción"><i id="miniDisc"></i><span>sonando · lado b</span></button>
 
@@ -715,6 +787,15 @@
   $('#nextF').addEventListener('click', () => go(cur() + 1));
   strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
 
+  // Fotos opcionales en la cinta
+  (CFG.rollo || []).forEach((src, i) => {
+    src = (src || '').trim(); const shot = frames[i] && frames[i].querySelector('.shot');
+    if (!src || !shot) return;
+    const im = new Image(); im.className = 'bg'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = src;
+    const sh = document.createElement('span'); sh.className = 'shade';
+    shot.prepend(sh); shot.prepend(im);
+  });
+
   // ── 02 · Polaroids ──
   const fotos = CFG.cotidiano || [];
   $$('#board .pola').forEach((p, i) => {
@@ -727,8 +808,6 @@
 
   // ── 03 · Estreno ──
   $$('.ticket').forEach(t => t.addEventListener('click', () => t.classList.toggle('flip')));
-  const fecha = (CFG.fechaMarvel || '').trim();
-  if (fecha) $$('.date-slot').forEach(s => { s.innerHTML = '<b>fecha</b>'; s.appendChild(document.createTextNode(fecha)); });
   const filmRow = $('#filmRow');
   const mf = (CFG.marvel || []).map(s => (s || '').trim()).filter(Boolean);
   mf.forEach((src, i) => {
@@ -737,6 +816,22 @@
     c.appendChild(im); filmRow.appendChild(c);
   });
   if (mf.length) filmRow.hidden = false;
+
+  // ── Visor de fotos ──
+  const viewer = $('#viewer'), vImg = $('#viewerImg'), vCap = $('#viewerCap');
+  let lastFocus = null;
+  const closeViewer = () => { viewer.classList.remove('open'); document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
+  $$('[data-full]').forEach(b => b.addEventListener('click', () => {
+    lastFocus = b;
+    const im = b.querySelector('img');
+    vImg.src = b.dataset.full; vImg.alt = im ? im.alt : '';
+    vCap.textContent = b.dataset.cap || '';
+    viewer.classList.add('open'); document.body.classList.add('locked');
+    $('#viewerClose').focus();
+  }));
+  $('#viewerClose').addEventListener('click', closeViewer);
+  viewer.addEventListener('click', e => { if (e.target === viewer || e.target === vImg) closeViewer(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && viewer.classList.contains('open')) closeViewer(); });
 
   // ── 04 · Lado B: CD + Spotify (reproducción real, sin simular) ──
   const TRACK = CFG.spotifyTrack || '5TD9DWILo3k2FG7GmxyXML';
