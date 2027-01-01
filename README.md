@@ -1,15 +1,20 @@
-# Un año más de coincidir
+# Una etapa más de coincidir
 
-Para Nicolita · 2027.
+Un pequeño archivo de recuerdos · para Nicolita · 2027.
 
 Página estática (HTML, CSS y JS sin compilación), publicada con GitHub Pages desde `main`.
 
-## Canción «Agua»
+## Fotos y fecha
 
-Edita `config.js` y pega el enlace de la canción entre las comillas:
+Todo se configura en `config.js`:
 
-```js
-window.CANCION_AGUA_URL = "https://...";
-```
+- `cotidiano`: 4 fotos para las polaroids (las comidas, las salidas, las pláticas de horas, los proyectos).
+- `marvel`: fotos para el rollo de la noche de estreno (el rollo no aparece mientras esté vacío).
+- `fechaMarvel`: la fecha del estreno para los boletos (no aparece si está vacía).
 
-Mientras esté vacío, el botón no aparece. Nunca se reproduce sola.
+Sube las fotos a la carpeta `fotos/` y escribe su ruta, por ejemplo `"fotos/comida.jpg"`.
+
+## Canción
+
+The End Of The World · Sienna Spiro, desde Spotify. Se carga solo cuando alguien toca el CD;
+el CD gira únicamente mientras Spotify reporta que está sonando.
