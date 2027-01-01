@@ -388,7 +388,7 @@
   .cast{margin:64px auto 0;max-width:340px;position:relative}
   .cast .label{display:block;margin-bottom:16px}
   .cast button{display:block;width:100%;padding:12px;background:linear-gradient(145deg,#d8bd7e,#8a6a2e 50%,#e3c98f);border-radius:3px;cursor:zoom-in;box-shadow:0 30px 60px -30px rgba(201,164,92,.5)}
-  .cast img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border:1px solid rgba(0,0,0,.4)}
+  .cast img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 86%;border:1px solid rgba(0,0,0,.4)}
   .cast figcaption{margin-top:18px;font-size:1.4rem;font-style:italic;line-height:1.35}
   .cast figcaption small{display:block;font-family:var(--mono);font-style:normal;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mist);margin-top:8px}
   /* Visor de fotos */
@@ -848,6 +848,7 @@
     miniDisc.classList.toggle('spinning', p && !reduce);
     mini.classList.toggle('show', p && !inView);
     if (p) note.textContent = '';
+    $('#cdCta').textContent = p ? 'sonando desde spotify' : 'lado b · en pausa';
   };
   new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; mini.classList.toggle('show', playing && !inView); }), { threshold: .1 }).observe(ladob);
   mini.addEventListener('click', () => ladob.scrollIntoView({ behavior: smooth }));
@@ -866,7 +867,7 @@
     if (mounted) { if (controller) { try { controller.togglePlay(); } catch (e) {} } return; }
     mounted = true;
     stage.classList.add('ladob-open');
-    $('#cdCta').textContent = 'sonando desde spotify';
+    $('#cdCta').textContent = 'lado b';
     spot.classList.add('show');
     note.textContent = 'cargando…';
     const host = document.createElement('div');
@@ -880,7 +881,7 @@
         if (done) return;
         done = true; clearTimeout(timer); controller = c;
         const ifr = mount.querySelector('iframe'); if (ifr) ifr.title = 'The End Of The World · Sienna Spiro en Spotify';
-        c.addListener('playback_update', e => { const d = e && e.data; if (d) setPlaying(d.isPaused === false && !d.isBuffering); });
+        c.addListener('playback_update', e => { const d = e && e.data; if (d) setPlaying(d.isPaused === false && !d.isBuffering && !(d.duration && d.position >= d.duration - 400)); });
         c.addListener('ready', () => {
           note.textContent = '';
           try { c.play(); } catch (err) {}
