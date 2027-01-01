@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un año más de coincidir</title>
+<meta name="description" content="Para Nicolita · 2027">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF6EE">
+<meta property="og:title" content="Un año más de coincidir">
+<meta property="og:description" content="Para Nicolita · 2027">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='28' cy='30' r='16' fill='%23D9A878'/><circle cx='72' cy='30' r='16' fill='%23D9A878'/><circle cx='50' cy='56' r='36' fill='%23D9A878'/><ellipse cx='50' cy='66' rx='16' ry='12' fill='%23F6E3C8'/><circle cx='38' cy='50' r='4' fill='%233A322C'/><circle cx='62' cy='50' r='4' fill='%233A322C'/><ellipse cx='50' cy='61' rx='5' ry='4' fill='%233A322C'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF6EE;
+    --ink:#3A322C;
+    --soft:#8A7E73;
+    --sun:#F2C46D;
+    --sun-deep:#E5A94A;
+    --blush:#F3D9CF;
+    --rose:#E8A39A;
+    --line:#E9DFD2;
+    --paper:#FFFCF6;
+    --bear:#D9A878;
+    --bear-deep:#C99462;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'DM Sans', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--sun-deep);outline-offset:4px;border-radius:12px}
+
+  /* Luz cálida de fondo */
+  .glow{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(60vmax 60vmax at 85% -10%, rgba(242,196,109,.28), transparent 60%),
+      radial-gradient(50vmax 50vmax at -10% 110%, rgba(243,217,207,.55), transparent 60%);
+  }
+  .motes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .mote{
+    position:absolute;bottom:-20px;border-radius:50%;
+    background:var(--sun);opacity:0;will-change:transform;
+    animation:rise linear infinite;
+  }
+  .mote.rose{background:var(--rose)}
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0);opacity:0}
+    15%{opacity:.55}
+    85%{opacity:.35}
+    100%{transform:translateY(-110vh) translateX(30px);opacity:0}
+  }
+
+  main{position:relative;z-index:1}
+  section{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:14vh 26px;max-width:560px;margin:0 auto;position:relative;
+  }
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--soft);margin-bottom:26px;
+  }
+  h1,h2{font-family:var(--serif);font-weight:300;line-height:1.15;letter-spacing:-.01em}
+  h1{font-size:clamp(2.5rem,11vw,3.6rem)}
+  h2{font-size:clamp(1.85rem,8vw,2.5rem)}
+  h1 em,h2 em{font-style:italic;color:var(--sun-deep)}
+  p.lead{
+    font-family:var(--serif);font-weight:300;font-size:1.2rem;line-height:1.6;
+    margin-top:24px;max-width:30ch;
+  }
+  p.small{font-size:.95rem;line-height:1.7;color:var(--soft);margin-top:18px;max-width:34ch}
+
+  /* ───── Osito ───── */
+  .osito{display:block;overflow:visible}
+  .osito .bob{animation:bob 5s ease-in-out infinite;transform-box:view-box;transform-origin:100px 200px}
+  .osito .arm{transform-box:view-box;transform-origin:140px 142px;animation:wave 3.2s ease-in-out infinite}
+  .osito .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+  .osito .ears{transform-box:view-box;transform-origin:100px 80px;animation:ears 5s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  @keyframes wave{0%,55%,100%{transform:rotate(0)}8%{transform:rotate(-22deg)}16%{transform:rotate(4deg)}24%{transform:rotate(-22deg)}32%{transform:rotate(2deg)}}
+  @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+  @keyframes ears{50%{transform:rotate(-1.5deg)}}
+
+  /* 1. Bienvenida */
+  #hola{padding-top:10vh}
+  .hola-bear{width:min(54vw,210px);margin-bottom:6px}
+  .bubble{
+    position:relative;margin:4px auto 38px;max-width:300px;min-height:5.4em;
+    padding:18px 22px;border-radius:22px;background:rgba(255,255,255,.7);
+    border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    font-family:var(--serif);font-weight:300;font-size:1.12rem;line-height:1.5;text-align:left;
+  }
+  .bubble::before{
+    content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;
+    background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);
+    transform:rotate(45deg);
+  }
+  .caret{display:inline-block;width:1px;height:1.05em;background:var(--sun-deep);vertical-align:-2px;margin-left:2px;animation:caret 1s steps(1) infinite}
+  @keyframes caret{50%{opacity:0}}
+  .hint{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .hint span{width:1px;height:34px;background:linear-gradient(var(--soft),transparent);animation:drip 2.2s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* 2. Historia */
+  .timeline{width:100%;margin-top:40px;text-align:left;position:relative;padding-left:34px}
+  .timeline::before,.timeline .fill{
+    content:"";position:absolute;left:7px;top:10px;width:1.5px;border-radius:2px;
+  }
+  .timeline::before{bottom:10px;background:var(--line)}
+  .timeline .fill{height:calc((100% - 20px) * var(--p,0));background:linear-gradient(var(--sun),var(--sun-deep));box-shadow:0 0 10px rgba(242,196,109,.6)}
+  .step{position:relative;padding:15px 0}
+  .step::before{
+    content:"";position:absolute;left:-33px;top:22px;width:12px;height:12px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--line);
+    transition:background .6s,border-color .6s,box-shadow .6s,transform .6s;
+  }
+  .step.lit::before{background:var(--sun);border-color:var(--sun-deep);box-shadow:0 0 0 6px rgba(242,196,109,.18);transform:scale(1.05)}
+  .step small{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sun-deep);margin-bottom:4px}
+  .step p{font-family:var(--serif);font-weight:300;font-size:1.1rem;line-height:1.5}
+  .step.far p{color:var(--soft);font-style:italic;font-size:1rem}
+  .step.far::before{width:8px;height:8px;left:-31px;top:24px}
+  .step.far.lit::before{background:var(--blush);border-color:#D9A898;box-shadow:none}
+  .step.now p{font-weight:400}
+  .step.next::before{border-style:dashed}
+  .step.next.lit::before{background:var(--bg);border-color:var(--sun-deep);box-shadow:0 0 0 6px rgba(242,196,109,.12)}
+
+  /* 3. Pequeñas cosas */
+  .tiles{width:100%;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tile{perspective:900px;height:150px}
+  .tile-in{
+    position:relative;width:100%;height:100%;transform-style:preserve-3d;
+    transition:transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .tile.open .tile-in{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;border-radius:20px;padding:18px 16px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);
+  }
+  .front{background:rgba(255,255,255,.58)}
+  .front i{font-style:normal;font-size:1.5rem;line-height:1}
+  .front b{font-family:var(--serif);font-weight:400;font-size:1.05rem}
+  .back{background:linear-gradient(160deg,#FFF8EC,#FBEBDD);transform:rotateY(180deg)}
+  .back p{font-family:var(--serif);font-weight:300;font-style:italic;font-size:.98rem;line-height:1.45}
+  .tile:not(.open) .front::after{
+    content:"";position:absolute;top:12px;right:12px;width:6px;height:6px;border-radius:50%;
+    background:var(--sun);animation:ping 2.4s ease-out infinite;
+  }
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(242,196,109,.6)}80%,100%{box-shadow:0 0 0 10px rgba(242,196,109,0)}}
+
+  /* 4. Carta */
+  .envelope{width:100%;margin-top:36px}
+  .seal-btn{
+    display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto;
+    padding:34px 20px 30px;width:100%;border-radius:22px;
+    background:var(--paper);border:1px solid var(--line);
+    box-shadow:0 18px 50px -28px rgba(58,50,44,.35);
+    transition:opacity .5s, transform .5s;
+  }
+  .seal{
+    width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#F0B8AC,#D98E80 70%);
+    color:#fff;font-family:var(--serif);font-style:italic;font-size:1.3rem;
+    box-shadow:0 0 0 6px rgba(232,163,154,.18);animation:breathe 3.5s ease-in-out infinite;
+  }
+  @keyframes breathe{50%{transform:scale(1.07)}}
+  .seal-btn span{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+  .envelope.open .seal-btn{display:none}
+  .letter-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.1s cubic-bezier(.2,.7,.2,1)}
+  .envelope.open .letter-wrap{grid-template-rows:1fr}
+  .letter-wrap > div{overflow:hidden}
+  .letter{
+    text-align:left;padding:32px 26px 30px;border-radius:22px;
+    background:var(--paper);border:1px solid var(--line);
+    box-shadow:0 18px 50px -28px rgba(58,50,44,.35);
+    background-image:repeating-linear-gradient(transparent 0 33px, rgba(233,223,210,.55) 33px 34px);
+    background-position:0 20px;
+  }
+  .letter p{font-family:var(--serif);font-weight:300;font-size:1.06rem;line-height:34px;margin-bottom:0}
+  .letter p + p{margin-top:12px}
+  .letter .l{opacity:0;transform:translateY(8px);transition:opacity .9s ease, transform .9s ease}
+  .envelope.open .letter .l{opacity:1;transform:none}
+  .letter .to{font-style:italic;color:var(--sun-deep)}
+  .letter .from{font-style:italic;text-align:right;color:var(--sun-deep);font-size:1.25rem}
+
+  /* 5. Osito de la felicidad */
+  .happy{position:relative;margin:30px 0 8px;width:min(64vw,240px)}
+  .happy button{display:block;width:100%;touch-action:manipulation}
+  .happy .osito{width:100%}
+  .happy button:active .osito .bob{animation-play-state:paused}
+  .happy.boop .osito{animation:boop .55s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes boop{0%{transform:scale(1)}30%{transform:scale(1.08,.9)}60%{transform:scale(.96,1.05)}100%{transform:scale(1)}}
+  .happy .ring-glow{
+    position:absolute;left:50%;top:58%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+    background:radial-gradient(circle,rgba(242,196,109,.35),transparent 65%);pointer-events:none;z-index:-1;
+    animation:breathe 4.5s ease-in-out infinite;
+  }
+  .heart{
+    position:absolute;pointer-events:none;color:var(--rose);font-size:1.2rem;left:50%;top:40%;
+    animation:float-up 1.4s ease-out forwards;
+  }
+  @keyframes float-up{
+    0%{opacity:0;transform:translate(-50%,0) scale(.5)}
+    15%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--x)),-120px) scale(1.15) rotate(var(--r))}
+  }
+  .msg{
+    min-height:4.6em;display:flex;align-items:center;justify-content:center;
+    max-width:300px;margin:6px auto 0;
+  }
+  .msg p{
+    font-family:var(--serif);font-weight:300;font-size:1.25rem;line-height:1.45;
+    transition:opacity .45s ease, transform .45s ease;
+  }
+  .msg p.out{opacity:0;transform:translateY(6px)}
+  .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px;max-width:240px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .4s, transform .4s}
+  .dots i.on{background:var(--sun);transform:scale(1.15)}
+
+  /* 6. Canción */
+  .vinyl{
+    position:relative;width:min(56vw,210px);aspect-ratio:1;border-radius:50%;margin:36px 0 10px;
+    background:
+      radial-gradient(circle, var(--bg) 0 4%, transparent 4.5%),
+      radial-gradient(circle, transparent 0 24%, transparent 24%),
+      repeating-radial-gradient(circle, #3A322C 0 2px, #463D36 2px 4px);
+    box-shadow:0 24px 50px -24px rgba(58,50,44,.6);
+    animation:spin 14s linear infinite;
+  }
+  .vinyl::after{
+    content:"agua";position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#F8D894,var(--sun) 60%,var(--sun-deep));
+    font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--ink);
+  }
+  .vinyl::before{content:"";position:absolute;inset:47%;border-radius:50%;background:var(--bg);z-index:2}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .btn{
+    margin-top:26px;font:500 .85rem var(--sans);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink);background:transparent;border:1px solid var(--ink);
+    padding:14px 26px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;
+    transition:background .3s,color .3s;
+  }
+  .btn:active,.btn:hover{background:var(--ink);color:var(--bg)}
+  [hidden]{display:none!important}
+
+  /* 7. Despedida */
+  .ghost{
+    position:absolute;top:50%;left:50%;translate:-50% -56%;z-index:-1;pointer-events:none;
+    font-family:var(--serif);font-weight:300;font-size:clamp(7rem,38vw,13rem);letter-spacing:-.04em;
+    color:transparent;-webkit-text-stroke:1px rgba(229,169,74,.22);
+  }
+  .sign{font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.55;margin-top:36px;color:var(--sun-deep);max-width:26ch}
+  .spark{
+    position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:5;
+    background:var(--sun);box-shadow:0 0 10px rgba(242,196,109,.9);
+    animation:burst 1.6s ease-out forwards;
+  }
+  .spark.rose{background:var(--rose);box-shadow:0 0 10px rgba(232,163,154,.9)}
+  @keyframes burst{
+    0%{opacity:1;transform:translate(0,0) scale(1)}
+    100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}
+  }
+  footer{padding:0 0 50px;text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);position:relative;z-index:1}
+
+  /* Aparición suave al hacer scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease, transform 1.1s ease}
+  .reveal.on{opacity:1;transform:none}
+  .d1{transition-delay:.15s}.d2{transition-delay:.35s}.d3{transition-delay:.55s}.d4{transition-delay:.75s}
+
+  @media (min-width:700px){
+    .tile{height:160px}
+    section{padding:16vh 26px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal,.letter .l{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="motes" id="motes"></div>
+
+<main>
+
+  <!-- 1. Bienvenida -->
+  <section id="hola">
+    <div class="hola-bear reveal" data-osito="hat"></div>
+    <div class="bubble reveal d1" aria-live="polite"><span id="typed"></span><span class="caret"></span></div>
+    <p class="eyebrow reveal d2">Para Nicolita · 2027</p>
+    <h1 class="reveal d3">Un año más<br>de <em>coincidir</em>.</h1>
+    <div class="hint reveal d4">desliza<span></span></div>
+  </section>
+
+  <!-- 2. Nuestra historia -->
+  <section>
+    <p class="eyebrow reveal">Nuestra historia</p>
+    <h2 class="reveal d1">Casi tres años<br>de <em>coincidir</em>.</h2>
+    <div class="timeline" id="timeline">
+      <div class="fill"></div>
+      <div class="step reveal"><small>El inicio</small><p>Hace casi tres años, nos conocimos.</p></div>
+      <div class="step reveal"><p>Vinieron etapas de mucha cercanía…</p></div>
+      <div class="step far reveal"><p>…y otras de distancia, cuando la vida nos dejaba poco tiempo para compartir.</p></div>
+      <div class="step reveal"><small>2026</small><p>Este año nos volvimos mucho más cercanos.</p></div>
+      <div class="step now reveal"><small>El último mes</small><p>Casi todos los días que se pudo, juntos.</p></div>
+      <div class="step next reveal"><small>2027</small><p>Y todo lo que todavía viene.</p></div>
+    </div>
+    <p class="small reveal">Con pausas y todo, aquí seguimos: coincidiendo.</p>
+  </section>
+
+  <!-- 3. Las pequeñas cosas -->
+  <section>
+    <p class="eyebrow reveal">Las pequeñas cosas</p>
+    <h2 class="reveal d1">Lo que hizo especial<br><em>este último mes</em>.</h2>
+    <p class="small reveal d2">Toca cada una.</p>
+    <div class="tiles" id="tiles">
+      <button class="tile reveal d1" aria-pressed="false"><div class="tile-in">
+        <div class="face front"><i>☀︎</i><b>Las salidas</b></div>
+        <div class="face back"><p>Salir contigo se volvió de lo mejor de mis días.</p></div></div></button>
+      <button class="tile reveal d1" aria-pressed="false"><div class="tile-in">
+        <div class="face front"><i>☕︎</i><b>Las comidas</b></div>
+        <div class="face back"><p>Compartir la mesa contigo, sin ninguna prisa.</p></div></div></button>
+      <button class="tile reveal d2" aria-pressed="false"><div class="tile-in">
+        <div class="face front"><i>☾</i><b>Las pláticas</b></div>
+        <div class="face back"><p>Conversaciones de horas que se sentían cortas.</p></div></div></button>
+      <button class="tile reveal d2" aria-pressed="false"><div class="tile-in">
+        <div class="face front"><i>✎</i><b>Las ideas</b></div>
+        <div class="face back"><p>Pensar en voz alta contigo y platicar proyectos.</p></div></div></button>
+      <button class="tile reveal d3" aria-pressed="false"><div class="tile-in">
+        <div class="face front"><i>✦</i><b>Lo que nos gusta</b></div>
+        <div class="face back"><p>Descubrir los intereses que compartimos.</p></div></div></button>
+      <button class="tile reveal d3" aria-pressed="false"><div class="tile-in">
+        <div class="face front"><i>♡</i><b>Los días difíciles</b></div>
+        <div class="face back"><p>Acompañarnos también cuando las cosas no eran fáciles.</p></div></div></button>
+    </div>
+    <p class="small reveal d4">Y esa complicidad que me hace mucha ilusión seguir descubriendo.</p>
+  </section>
+
+  <!-- 4. De parte de Os -->
+  <section>
+    <p class="eyebrow reveal">De parte de Os</p>
+    <h2 class="reveal d1">Una carta,<br><em>para ti</em>.</h2>
+    <div class="envelope reveal d2" id="envelope">
+      <button class="seal-btn" id="sealBtn" aria-expanded="false" aria-controls="letter">
+        <div class="seal">os</div>
+        <span>toca para abrirla</span>
+      </button>
+      <div class="letter-wrap"><div>
+        <div class="letter" id="letter">
+          <p class="l to">Nicolita:</p>
+          <p class="l">Casi tres años después de conocernos, me da muchísimo gusto decirte que 2026 fue el año en que más cerca estuvimos.</p>
+          <p class="l">Hubo etapas en las que la vida nos dejó poco tiempo para coincidir. Por eso valoro tanto este último mes, en el que compartimos casi todos los días que pudimos.</p>
+          <p class="l">Fuiste de las personas que más bonito influyeron en mi año. Tu compañía me motivó a crecer y a ordenar muchas cosas de mi vida, y eso te lo agradezco de verdad.</p>
+          <p class="l">Disfruto muchísimo estar contigo: las pláticas largas, las comidas, las ideas, los proyectos, y también los momentos complicados en los que nos tocó acompañarnos.</p>
+          <p class="l">Te admiro mucho. Y me hace muchísima ilusión seguir descubriendo esta complicidad que tenemos.</p>
+          <p class="l">Ojalá 2027 nos deje seguir compartiendo muchas cosas más.</p>
+          <p class="l from">— os</p>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 5. El osito de la felicidad -->
+  <section>
+    <p class="eyebrow reveal">El osito de la felicidad</p>
+    <h2 class="reveal d1">Tócalo.<br><em>Tiene algo</em> para ti.</h2>
+    <div class="happy reveal d2" id="happy">
+      <div class="ring-glow"></div>
+      <button id="happyBtn" aria-label="Tocar al osito de la felicidad"><div data-osito="heart"></div></button>
+    </div>
+    <div class="msg" aria-live="polite"><p id="happyMsg" class="small" style="margin:0">cada vez que lo toques, te dirá algo nuevo.</p></div>
+    <div class="dots reveal d3" id="dots" aria-hidden="true"></div>
+  </section>
+
+  <!-- 6. Nuestra canción -->
+  <section>
+    <p class="eyebrow reveal">Nuestra canción</p>
+    <h2 class="reveal d1">«<em>Agua</em>»</h2>
+    <div class="vinyl reveal d2" aria-hidden="true"></div>
+    <p class="lead reveal d3">Mi canción. Para cuando quieras escucharla.</p>
+    <a class="btn reveal d4" id="songBtn" target="_blank" rel="noopener" hidden>Escuchar «Agua»</a>
+    <p class="small reveal d4" id="songSoon">Muy pronto vas a poder escucharla desde aquí.</p>
+  </section>
+
+  <!-- 7. Despedida -->
+  <section id="adios">
+    <div class="ghost" aria-hidden="true">2027</div>
+    <p class="eyebrow reveal">Para terminar</p>
+    <h2 class="reveal d1">No sé qué nos espera este año, pero qué bonito sería <em>seguir coincidiendo</em>.</h2>
+    <p class="sign reveal d2">feliz 2027, nicolita.<br>te quiero muchísimo.<br>— os ♡</p>
+    <button class="btn reveal d3" id="lightBtn">Enciende una luz por 2027</button>
+  </section>
+
+</main>
+<footer>hecho con cariño · para ti · 2027</footer>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── Osito (SVG) ──
+  const bear = (extra) => `
+  <svg class="osito" viewBox="0 -18 200 238" role="img" aria-label="Osito">
+    <ellipse cx="100" cy="212" rx="52" ry="7" fill="rgba(58,50,44,.08)"/>
+    <g class="bob">
+      <g class="ears">
+        <circle cx="56" cy="46" r="21" fill="#D9A878"/><circle cx="56" cy="46" r="11" fill="#F3C9BE"/>
+        <circle cx="144" cy="46" r="21" fill="#D9A878"/><circle cx="144" cy="46" r="11" fill="#F3C9BE"/>
+      </g>
+      <ellipse cx="100" cy="160" rx="52" ry="47" fill="#D9A878"/>
+      <ellipse cx="100" cy="168" rx="32" ry="30" fill="#F6E3C8"/>
+      <ellipse cx="72" cy="200" rx="19" ry="11" fill="#C99462"/><ellipse cx="128" cy="200" rx="19" ry="11" fill="#C99462"/>
+      <ellipse cx="72" cy="200" rx="9" ry="5.5" fill="#F3D9CF"/><ellipse cx="128" cy="200" rx="9" ry="5.5" fill="#F3D9CF"/>
+      <ellipse cx="55" cy="154" rx="14" ry="23" fill="#C99462" transform="rotate(18 55 154)"/>
+      ${extra === 'heart'
+        ? `<g class="arm" style="animation:none"><ellipse cx="145" cy="154" rx="14" ry="23" fill="#C99462" transform="rotate(-18 145 154)"/></g>
+           <path d="M100 186 C 80 172, 80 152, 92 152 C 97 152, 100 156, 100 160 C 100 156, 103 152, 108 152 C 120 152, 120 172, 100 186 Z" fill="#E8A39A"/>
+           <path d="M93 158 C 90 159, 89 163, 91 166" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>`
+        : `<path d="M100 178 C 92 172, 92 164, 96.5 164 C 98.5 164, 100 166, 100 167.5 C 100 166, 101.5 164, 103.5 164 C 108 164, 108 172, 100 178 Z" fill="#E8A39A"/>
+           <g class="arm"><ellipse cx="150" cy="118" rx="14" ry="24" fill="#C99462" transform="rotate(-34 150 118)"/></g>`}
+      <circle cx="100" cy="82" r="52" fill="#D9A878"/>
+      <ellipse cx="100" cy="100" rx="25" ry="19" fill="#F6E3C8"/>
+      <ellipse cx="67" cy="98" rx="9" ry="6" fill="#F2B5A8" opacity=".75"/>
+      <ellipse cx="133" cy="98" rx="9" ry="6" fill="#F2B5A8" opacity=".75"/>
+      <g class="eyes">
+        <circle cx="80" cy="76" r="5.6" fill="#3A322C"/><circle cx="120" cy="76" r="5.6" fill="#3A322C"/>
+        <circle cx="82" cy="74" r="1.7" fill="#fff"/><circle cx="122" cy="74" r="1.7" fill="#fff"/>
+      </g>
+      <ellipse cx="100" cy="92" rx="8" ry="6" fill="#3A322C"/>
+      <path d="M92 103 Q100 111 108 103" stroke="#3A322C" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      ${extra === 'hat'
+        ? `<g transform="rotate(12 100 30)">
+             <polygon points="80,34 100,-6 120,34" fill="#F2C46D"/>
+             <polygon points="86,22 100,-6 106,10" fill="#E5A94A" opacity=".55"/>
+             <rect x="78" y="30" width="44" height="6" rx="3" fill="#F3D9CF"/>
+             <circle cx="100" cy="-8" r="6" fill="#F3D9CF"/>
+           </g>`
+        : ''}
+    </g>
+  </svg>`;
+  document.querySelectorAll('[data-osito]').forEach(el => { el.innerHTML = bear(el.dataset.osito); });
+
+  // ── Aparición al hacer scroll ──
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ── Luces flotantes ──
+  if (!reduce) {
+    const motes = document.getElementById('motes');
+    const n = innerWidth < 600 ? 12 : 18;
+    for (let i = 0; i < n; i++) {
+      const m = document.createElement('div');
+      const s = 3 + Math.random() * 5;
+      m.className = 'mote' + (i % 4 === 0 ? ' rose' : '');
+      m.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;
+      motes.appendChild(m);
+    }
+  }
+
+  // ── 1. Texto que se escribe solo ──
+  const saludo = 'hola, nicolita. tengo algo que contarte antes de que empiece nuestro 2027.';
+  const typed = document.getElementById('typed');
+  if (reduce) typed.textContent = saludo;
+  else {
+    let i = 0;
+    setTimeout(function tick() {
+      typed.textContent = saludo.slice(0, ++i);
+      if (i < saludo.length) setTimeout(tick, saludo[i - 1] === ',' || saludo[i - 1] === '.' ? 320 : 42);
+    }, 900);
+  }
+
+  // ── 2. Línea del tiempo que se llena al bajar ──
+  const tl = document.getElementById('timeline');
+  const steps = [...tl.querySelectorAll('.step')];
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const r = tl.getBoundingClientRect();
+    const mark = innerHeight * 0.62;
+    const p = Math.min(1, Math.max(0, (mark - r.top) / r.height));
+    tl.style.setProperty('--p', p.toFixed(3));
+    steps.forEach(s => {
+      const sr = s.getBoundingClientRect();
+      s.classList.toggle('lit', sr.top + 22 < mark);
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', paint, { passive: true });
+  paint();
+
+  // ── 3. Tarjetas que se voltean ──
+  document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => {
+    const open = t.classList.toggle('open');
+    t.setAttribute('aria-pressed', open);
+  }));
+
+  // ── 4. Carta ──
+  const env = document.getElementById('envelope');
+  document.getElementById('sealBtn').addEventListener('click', e => {
+    env.classList.add('open');
+    e.currentTarget.setAttribute('aria-expanded', 'true');
+    env.querySelectorAll('.letter .l').forEach((l, i) => { l.style.transitionDelay = (0.35 + i * 0.28) + 's'; });
+  });
+
+  // ── 5. Osito de la felicidad ──
+  const frases = [
+    'Que 2027 te sonría bonito.',
+    'Gracias por cada plática larga.',
+    'Ojalá este año se te cumpla lo que más quieres.',
+    'Admiro muchísimo cómo eres.',
+    'Que no te falten motivos para reír.',
+    'Contigo el tiempo se pasa volando.',
+    'Tu compañía hizo mi año mejor.',
+    'Que tus proyectos crezcan muchísimo este año.',
+    'Eres de mis personas favoritas.',
+    'Cuando el día se ponga difícil, aquí ando.',
+    'Un abrazo de oso, por si hacía falta.',
+    'Que este año te trate con mucho cariño.',
+    'Ojalá sigamos coincidiendo muchísimo.',
+    'Te quiero muchísimo, Nicolita.'
+  ];
+  const happy = document.getElementById('happy');
+  const msg = document.getElementById('happyMsg');
+  const dots = document.getElementById('dots');
+  frases.forEach(() => dots.appendChild(document.createElement('i')));
+  let order = [], seen = new Set();
+  try { JSON.parse(localStorage.getItem('osito2027') || '[]').forEach(i => seen.add(i)); } catch (e) {}
+  const paintDots = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', seen.has(i)));
+  paintDots();
+  const nextIdx = () => {
+    if (!order.length) {
+      order = frases.map((_, i) => i).filter(i => !seen.has(i));
+      if (!order.length) order = frases.map((_, i) => i);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [order[i], order[j]] = [order[j], order[i]]; }
+    }
+    return order.shift();
+  };
+  let busy = false;
+  document.getElementById('happyBtn').addEventListener('click', () => {
+    happy.classList.remove('boop'); void happy.offsetWidth; happy.classList.add('boop');
+    if (!reduce) for (let k = 0; k < 4; k++) {
+      const h = document.createElement('span');
+      h.className = 'heart'; h.textContent = '♡';
+      h.style.setProperty('--x', (Math.random() * 120 - 60) + 'px');
+      h.style.setProperty('--r', (Math.random() * 40 - 20) + 'deg');
+      h.style.animationDelay = (k * 0.08) + 's';
+      happy.appendChild(h);
+      setTimeout(() => h.remove(), 1700);
+    }
+    if (busy) return; busy = true;
+    const i = nextIdx();
+    const total = seen.size;
+    seen.add(i);
+    try { localStorage.setItem('osito2027', JSON.stringify([...seen])); } catch (e) {}
+    msg.classList.add('out');
+    setTimeout(() => {
+      msg.className = '';
+      msg.style.margin = '0';
+      msg.textContent = (total === frases.length - 1 && seen.size === frases.length)
+        ? frases[i] + ' ♡'
+        : frases[i];
+      paintDots();
+      busy = false;
+    }, reduce ? 0 : 380);
+  });
+
+  // ── 6. Canción «Agua» (sin reproducción automática) ──
+  const url = (window.CANCION_AGUA_URL || '').trim();
+  if (/^https?:\/\//i.test(url)) {
+    const b = document.getElementById('songBtn');
+    b.href = url; b.hidden = false;
+    document.getElementById('songSoon').hidden = true;
+  }
+
+  // ── 7. Una luz por 2027 ──
+  document.getElementById('lightBtn').addEventListener('click', e => {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top;
+    for (let k = 0; k < 26; k++) {
+      const s = document.createElement('span');
+      s.className = 'spark' + (k % 3 === 0 ? ' rose' : '');
+      const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 130;
+      s.style.left = cx + 'px'; s.style.top = cy + 'px';
+      s.style.setProperty('--x', Math.cos(a) * d + 'px');
+      s.style.setProperty('--y', (Math.sin(a) * d - 60) + 'px');
+      s.style.animationDelay = (Math.random() * 0.15) + 's';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1900);
+    }
+  });
+})();
+</script>
+</body>
+</html>
